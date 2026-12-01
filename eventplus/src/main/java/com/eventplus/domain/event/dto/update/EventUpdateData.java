@@ -17,6 +17,10 @@ public record EventUpdateData(
 
                                 LocalDateTime endDate,
 
+                                LocalDateTime registrationStartDate,
+
+                                LocalDateTime registrationDeadline,
+
                                 @DecimalMin("0.00")
                                 BigDecimal price,
 
