@@ -6,6 +6,8 @@ import com.eventplus.domain.registration.enums.RegistrationStatus;
 import java.time.LocalDateTime;
 
 public record RegistrationListData(
+                                    Long id,
+
                                     Long eventId,
 
                                     Long participantId,
@@ -16,6 +18,7 @@ public record RegistrationListData(
                                     ) {
     public RegistrationListData(Registration registration) {
         this(
+                registration.getId(),
                 registration.getEvent().getId(),
                 registration.getParticipant().getId(),
                 registration.getRegistrationDate(),
