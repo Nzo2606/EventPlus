@@ -91,6 +91,7 @@ public class Event {
 
     public void cancel(String cancellation_reason){
         this.cancellationReason = cancellation_reason;
+        setActive(false);
     }
 
     public void updateStatus() {
@@ -147,6 +148,12 @@ public class Event {
         }
         if (data.endDate() != null){
             this.endDate = data.endDate();
+        }
+        if (data.registrationStartDate() != null){
+            this.registrationStartDate = data.registrationStartDate();
+        }
+        if (data.registrationDeadline() != null){
+            this.registrationDeadline = data.registrationDeadline();
         }
         if (data.price() != null){
             this.price = data.price();
