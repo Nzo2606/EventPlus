@@ -1,6 +1,7 @@
 package com.eventplus.domain.event.dto.list;
 
 import com.eventplus.domain.event.Event;
+import com.eventplus.domain.event.EventStatus;
 
 import java.time.LocalDateTime;
 
@@ -10,7 +11,9 @@ public record EventListData(
                             LocalDateTime start_date,
                             LocalDateTime end_date,
                             Long organizerId,
-                            Long categoryId
+                            Long categoryId,
+                            EventStatus status,
+                            Boolean active
 ) {
     public EventListData(Event event) {
        this(
@@ -19,7 +22,9 @@ public record EventListData(
                event.getStartDate(),
                event.getEndDate(),
                event.getOrganizer().getId(),
-               event.getCategory().getId()
+               event.getCategory().getId(),
+               event.getStatus(),
+               event.getActive()
        );
     }
 }
