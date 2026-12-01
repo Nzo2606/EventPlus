@@ -52,7 +52,11 @@ public class EventService {
     // LISTAR EVENTOS
     public Page<EventListData> listAll (Pageable pagination){
         return eventRepository.findAll(pagination)
-                .map(EventListData::new);
+                .map(event ->{
+                    event.updateStatus();
+                    return new EventListData(event);
+                });
+
     }
 
     // DETALHAR EVENTO
@@ -61,6 +65,7 @@ public class EventService {
             throw new ValidationException("The informed event Id does not exist!");
         }
         var event = eventRepository.getReferenceById(id);
+        event.updateStatus();
         return new EventDetailData(event);
     }
 
@@ -71,8 +76,6 @@ public class EventService {
         }
 
         var event = eventRepository.getReferenceById(data.id());
-
-        event.updateData(data);
 
         if (data.organizerId() != null) {
             var organizer = organizerRepository.findById(data.organizerId())
@@ -90,9 +93,9 @@ public class EventService {
             event.setCategory(category);
         }
 
+        event.updateData(data);
         event.updateStatus();
         return new EventDetailData(event);
-
     }
 
     @Transactional
