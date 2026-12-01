@@ -2,6 +2,7 @@ package com.eventplus.domain.event.dto.detail;
 
 import com.eventplus.domain.address.Address;
 import com.eventplus.domain.event.Event;
+import com.eventplus.domain.event.EventStatus;
 import com.eventplus.domain.event.occurrence.EventOccurrence;
 import com.eventplus.domain.registration.enums.PricingMode;
 import com.eventplus.domain.registration.enums.RegistrationMode;
@@ -14,6 +15,8 @@ public record EventDetailData(
                                 Long id,
                                 String title,
                                 String description,
+                                EventStatus status,
+                                Boolean active,
                                 LocalDateTime start_date,
                                 LocalDateTime end_date,
                                 LocalDateTime registrationStartDate,
@@ -28,13 +31,14 @@ public record EventDetailData(
                                 // DTOs de ocorrência (e não entidades): a entidade EventOccurrence
                                 // aponta de volta para o Event, o que gera JSON circular.
                                 List<EventOccurrenceDetailData> occurrences
-
 ) {
     public EventDetailData(Event event) {
         this(
             event.getId(),
             event.getTitle(),
             event.getDescription(),
+            event.getStatus(),
+            event.getActive(),
             event.getStartDate(),
             event.getEndDate(),
             event.getRegistrationStartDate(),
