@@ -27,6 +27,10 @@ public class User {
 
     private String phone_number;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UserRole role;
+
     @Column(nullable = false, columnDefinition = "TINYINT")
     private Boolean active;
 
