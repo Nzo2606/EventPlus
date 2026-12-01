@@ -2,6 +2,10 @@ package com.eventplus.domain.participant.dto;
 
 import com.eventplus.domain.participant.Gender;
 import com.eventplus.domain.participant.Participant;
+import com.eventplus.domain.registration.Registration;
+import com.eventplus.domain.registration.dto.RegistrationListData;
+
+import java.util.List;
 
 public record ParticipantDetailData(
                                     Long id,
@@ -18,7 +22,9 @@ public record ParticipantDetailData(
 
                                     String password,
 
-                                    Boolean active
+                                    Boolean active,
+
+                                    List<RegistrationListData> registrations
 ) {
     public ParticipantDetailData(Participant participant) {
         this(
@@ -29,7 +35,16 @@ public record ParticipantDetailData(
                 participant.getGender(),
                 participant.getSsn(),
                 participant.getPassword(),
-                participant.getActive()
+                participant.getActive(),
+                participant.getRegistrations().stream()
+                    .map(r -> new RegistrationListData(
+                        r.getId(),
+                        r.getEvent().getId(),
+                        r.getParticipant().getId(),
+                        r.getRegistrationDate(),
+                        r.getStatus()
+                        ))
+                        .toList()
         );
     }
 }
