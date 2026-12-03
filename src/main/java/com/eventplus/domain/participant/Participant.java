@@ -6,6 +6,7 @@ import com.eventplus.domain.participant.dto.ParticipantRegistrationData;
 import com.eventplus.domain.participant.dto.ParticipantUpdateData;
 import com.eventplus.domain.registration.Registration;
 import com.eventplus.domain.user.User;
+import com.eventplus.domain.user.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,7 +35,8 @@ public class Participant extends User{
                 data.name(),
                 data.email(),
                 data.password(),
-                data.phone_number()
+                data.phone_number(),
+                UserRole.PARTICIPANT
         );
         this.gender = data.gender();
         this.ssn = data.ssn();
