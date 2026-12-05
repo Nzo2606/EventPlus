@@ -176,6 +176,12 @@ public class Event {
                 (this.totalParticipants == null ? 0 : this.totalParticipants) + 1;
     }
 
+    public void removeParticipant() {
+        if (totalParticipants > 0){
+            totalParticipants--;
+        }
+    }
+
     // Vincula a inscrição ao evento, mantendo os dois lados do relacionamento
     // (lista do evento e referência do lado da inscrição) sincronizados.
     public void addNewRegistration(Registration registration) {
