@@ -10,13 +10,17 @@ import com.eventplus.domain.registration.dto.RegistrationListData;
 import com.eventplus.domain.registration.enums.RegistrationMode;
 import com.eventplus.domain.registration.enums.RegistrationStatus;
 import com.eventplus.domain.registration.occurrence.RegistrationOccurrence;
-import com.eventplus.domain.registration.validations.RegistrationCreationData;
+import com.eventplus.domain.registration.validations.cancellation.RegistrationCancellationData;
+import com.eventplus.domain.registration.validations.creation.RegistrationCreationData;
+import com.eventplus.domain.user.User;
 import jakarta.xml.bind.ValidationException;
+import org.hibernate.validator.internal.constraintvalidators.bv.size.SizeValidatorForArraysOfShort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.Validator;
 
 import java.util.List;
 
@@ -36,7 +40,15 @@ public class RegistrationService {
     EventOccurrenceRepository eventOccurrenceRepository;
 
     @Autowired
-    private List<RegistrationCreationData> validators;
+    private List<RegistrationCreationData> creationValidators;
+
+    @Autowired
+    private List<RegistrationCancellationData> cancellationValidators;
+
+    @Autowired
+    private SizeValidatorForArraysOfShort sizeValidatorForArraysOfShort;
+    @Autowired
+    private Validator validator;
 
 
     // Metodo responsável por associar os IDs das ocorrências informadas no DTO aos respectivos objetos.
@@ -102,7 +114,7 @@ public class RegistrationService {
 
         // Executa todas as regras de negócio, na ordem definida por @Order.
         // Se alguma lançar ValidationException, nada abaixo é executado.
-        for (var validator : validators) {
+        for (var validator : creationValidators) {
             validator.validate(data, registration);
         }
 
@@ -131,5 +143,20 @@ public class RegistrationService {
         }
         var registration = registrationRepository.getReferenceById(id);
         return new RegistrationDetailData(registration);
+    }
+
+    public void cancel(Long id, User user) throws ValidationException {
+        if (!registrationRepository.existsById(id)){
+            throw new ValidationException("The informed registration Id does not exist!");
+        }
+
+        var registration = new Registration();
+        cancellationValidators.forEach(
+                validator -> validator.validate(registration, user)
+        );
+
+        registration.setStatus(RegistrationStatus.CANCELLED);
+        registration.getEvent().removeParticipant();
+
     }
 }

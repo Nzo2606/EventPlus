@@ -4,6 +4,7 @@ import com.eventplus.domain.registration.RegistrationService;
 import com.eventplus.domain.registration.dto.RegistrationCreateData;
 import com.eventplus.domain.registration.dto.RegistrationDetailData;
 import com.eventplus.domain.registration.dto.RegistrationListData;
+import com.eventplus.domain.user.User;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.xml.bind.ValidationException;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -43,5 +45,11 @@ public class RegistrationController {
         var registration = registrationService.detail(id);
 
         return ResponseEntity.ok(registration);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity cancel(@PathVariable Long id, @AuthenticationPrincipal User user) throws ValidationException {
+        registrationService.cancel(id, user);
+        return ResponseEntity.noContent().build();
     }
 }
