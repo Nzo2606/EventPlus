@@ -1,4 +1,4 @@
-package com.eventplus.domain.registration.validations;
+package com.eventplus.domain.registration.validations.creation;
 
 import com.eventplus.domain.registration.Registration;
 import com.eventplus.domain.registration.dto.RegistrationCreateData;
